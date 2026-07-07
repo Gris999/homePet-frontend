@@ -23,6 +23,7 @@ import { Route as PublicLoginRouteImport } from './routes/_public/login'
 import { Route as PublicLandingRouteImport } from './routes/_public/landing'
 import { Route as PublicForgotPasswordRouteImport } from './routes/_public/forgot-password'
 import { Route as PublicCheckoutDemoRouteImport } from './routes/_public/checkout-demo'
+import { Route as PublicCarnetMascotaRouteImport } from './routes/_public/carnet-mascota'
 import { Route as PublicAboutRouteImport } from './routes/_public/about'
 import { Route as ClientMisReservasRouteImport } from './routes/_client/mis-reservas'
 import { Route as ClientMisMascotasRouteImport } from './routes/_client/mis-mascotas'
@@ -133,6 +134,11 @@ const PublicForgotPasswordRoute = PublicForgotPasswordRouteImport.update({
 const PublicCheckoutDemoRoute = PublicCheckoutDemoRouteImport.update({
   id: '/checkout-demo',
   path: '/checkout-demo',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicCarnetMascotaRoute = PublicCarnetMascotaRouteImport.update({
+  id: '/carnet-mascota',
+  path: '/carnet-mascota',
   getParentRoute: () => PublicRoute,
 } as any)
 const PublicAboutRoute = PublicAboutRouteImport.update({
@@ -414,6 +420,7 @@ export interface FileRoutesByFullPath {
   '/mis-mascotas': typeof ClientMisMascotasRoute
   '/mis-reservas': typeof ClientMisReservasRoute
   '/about': typeof PublicAboutRoute
+  '/carnet-mascota': typeof PublicCarnetMascotaRoute
   '/checkout-demo': typeof PublicCheckoutDemoRoute
   '/forgot-password': typeof PublicForgotPasswordRoute
   '/landing': typeof PublicLandingRoute
@@ -471,6 +478,7 @@ export interface FileRoutesByTo {
   '/mis-mascotas': typeof ClientMisMascotasRoute
   '/mis-reservas': typeof ClientMisReservasRoute
   '/about': typeof PublicAboutRoute
+  '/carnet-mascota': typeof PublicCarnetMascotaRoute
   '/checkout-demo': typeof PublicCheckoutDemoRoute
   '/forgot-password': typeof PublicForgotPasswordRoute
   '/landing': typeof PublicLandingRoute
@@ -531,6 +539,7 @@ export interface FileRoutesById {
   '/_client/mis-mascotas': typeof ClientMisMascotasRoute
   '/_client/mis-reservas': typeof ClientMisReservasRoute
   '/_public/about': typeof PublicAboutRoute
+  '/_public/carnet-mascota': typeof PublicCarnetMascotaRoute
   '/_public/checkout-demo': typeof PublicCheckoutDemoRoute
   '/_public/forgot-password': typeof PublicForgotPasswordRoute
   '/_public/landing': typeof PublicLandingRoute
@@ -591,6 +600,7 @@ export interface FileRouteTypes {
     | '/mis-mascotas'
     | '/mis-reservas'
     | '/about'
+    | '/carnet-mascota'
     | '/checkout-demo'
     | '/forgot-password'
     | '/landing'
@@ -648,6 +658,7 @@ export interface FileRouteTypes {
     | '/mis-mascotas'
     | '/mis-reservas'
     | '/about'
+    | '/carnet-mascota'
     | '/checkout-demo'
     | '/forgot-password'
     | '/landing'
@@ -707,6 +718,7 @@ export interface FileRouteTypes {
     | '/_client/mis-mascotas'
     | '/_client/mis-reservas'
     | '/_public/about'
+    | '/_public/carnet-mascota'
     | '/_public/checkout-demo'
     | '/_public/forgot-password'
     | '/_public/landing'
@@ -837,6 +849,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout-demo'
       fullPath: '/checkout-demo'
       preLoaderRoute: typeof PublicCheckoutDemoRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/carnet-mascota': {
+      id: '/_public/carnet-mascota'
+      path: '/carnet-mascota'
+      fullPath: '/carnet-mascota'
+      preLoaderRoute: typeof PublicCarnetMascotaRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/about': {
@@ -1254,6 +1273,7 @@ const ClientRouteWithChildren =
 
 interface PublicRouteChildren {
   PublicAboutRoute: typeof PublicAboutRoute
+  PublicCarnetMascotaRoute: typeof PublicCarnetMascotaRoute
   PublicCheckoutDemoRoute: typeof PublicCheckoutDemoRoute
   PublicForgotPasswordRoute: typeof PublicForgotPasswordRoute
   PublicLandingRoute: typeof PublicLandingRoute
@@ -1269,6 +1289,7 @@ interface PublicRouteChildren {
 
 const PublicRouteChildren: PublicRouteChildren = {
   PublicAboutRoute: PublicAboutRoute,
+  PublicCarnetMascotaRoute: PublicCarnetMascotaRoute,
   PublicCheckoutDemoRoute: PublicCheckoutDemoRoute,
   PublicForgotPasswordRoute: PublicForgotPasswordRoute,
   PublicLandingRoute: PublicLandingRoute,

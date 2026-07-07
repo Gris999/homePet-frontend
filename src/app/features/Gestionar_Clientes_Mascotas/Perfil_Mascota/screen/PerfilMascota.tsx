@@ -10,6 +10,17 @@ import {
   useGetMascotaHistorialClinicoQuery,
   useGetMascotaPlanSanitarioQuery,
   useGetMascotaVacunasQuery,
+  useCancelarRecordatorioMascotaMutation,
+  useCompletarRecordatorioMascotaMutation,
+  useCrearRecordatorioMascotaMutation,
+  useActualizarRecordatorioMascotaMutation,
+  useGetMascotaCarnetDigitalQuery,
+  useGetMascotaEvolucionQuery,
+  useGetMascotaRecomendacionesQuery,
+  useGetMascotaRecordatoriosQuery,
+  useCrearEvolucionMascotaMutation,
+  useActualizarEvolucionMascotaMutation,
+  useEliminarEvolucionMascotaMutation,
 } from "../store"
 import { useGetMisMascotasQuery } from "@/app/features/GestionServiciosyReserva/Cliente_Reservas/store/clienteApi"
 import {
@@ -17,6 +28,10 @@ import {
   HistorialClinicoTratamientos,
   PlanSanitarioPreventivo,
   VacunasAplicadas,
+  RecordatoriosMascota,
+  CarnetDigitalMascota,
+  EvolucionMascota,
+  ProductosRecomendadosMascota,
 } from "../components"
 
 export function PerfilMascotaScreen() {
@@ -57,8 +72,63 @@ export function PerfilMascotaScreen() {
     skip: !selectedMascotaId,
   })
 
+  const {
+    data: recordatorios = [],
+    isLoading: isLoadingRecordatorios,
+  } = useGetMascotaRecordatoriosQuery(selectedMascotaId || 0, {
+    skip: !selectedMascotaId,
+  })
+
+  const {
+    data: carnetDigital,
+    isLoading: isLoadingCarnet,
+  } = useGetMascotaCarnetDigitalQuery(selectedMascotaId || 0, {
+    skip: !selectedMascotaId,
+  })
+
+  const {
+    data: evolucion = [],
+    isLoading: isLoadingEvolucion,
+  } = useGetMascotaEvolucionQuery(selectedMascotaId || 0, {
+    skip: !selectedMascotaId,
+  })
+
+  const {
+    data: recomendacionesData,
+    isLoading: isLoadingRecomendaciones,
+  } = useGetMascotaRecomendacionesQuery(selectedMascotaId || 0, {
+    skip: !selectedMascotaId,
+  })
+
+  const [completarRecordatorio, { isLoading: isCompletingReminder }] =
+    useCompletarRecordatorioMascotaMutation()
+  const [cancelarRecordatorio, { isLoading: isCancelingReminder }] =
+    useCancelarRecordatorioMascotaMutation()
+  const [crearRecordatorio, { isLoading: isCreatingReminder }] =
+    useCrearRecordatorioMascotaMutation()
+  const [actualizarRecordatorio, { isLoading: isUpdatingReminder }] =
+    useActualizarRecordatorioMascotaMutation()
+  const [crearEvolucion, { isLoading: isCreatingEvolution }] =
+    useCrearEvolucionMascotaMutation()
+  const [actualizarEvolucion, { isLoading: isUpdatingEvolution }] =
+    useActualizarEvolucionMascotaMutation()
+  const [eliminarEvolucion, { isLoading: isDeletingEvolution }] =
+    useEliminarEvolucionMascotaMutation()
+
   useEffect(() => {
-    if (!selectedMascotaId && mascotas.length > 0) {
+    if (selectedMascotaId || mascotas.length === 0) return
+
+    const requestedId =
+      typeof window === "undefined"
+        ? null
+        : Number(new URLSearchParams(window.location.search).get("mascota"))
+    const requestedPet = mascotas.find(
+      (petItem: Mascota) => petItem.id_mascota === requestedId,
+    )
+
+    if (requestedPet) {
+      setSelectedMascotaId(requestedPet.id_mascota)
+    } else {
       setSelectedMascotaId(mascotas[0].id_mascota)
     }
   }, [mascotas, selectedMascotaId])
@@ -140,6 +210,72 @@ export function PerfilMascotaScreen() {
           <PlanSanitarioPreventivo
             items={planSanitario}
             isLoading={isLoadingPlanSanitario}
+          />
+
+          <Separator className="bg-[#FFEDD5]" />
+
+          <RecordatoriosMascota
+            items={recordatorios}
+            isLoading={isLoadingRecordatorios}
+            onComplete={(id) => completarRecordatorio(id)}
+            onCancel={(id) => cancelarRecordatorio(id)}
+            onCreate={(payload) =>
+              crearRecordatorio({
+                idMascota: selectedMascotaId,
+                payload,
+              }).unwrap()
+            }
+            onUpdate={(id, payload) =>
+              actualizarRecordatorio({
+                idRecordatorio: id,
+                payload,
+              }).unwrap()
+            }
+            isUpdating={
+              isCompletingReminder ||
+              isCancelingReminder ||
+              isCreatingReminder ||
+              isUpdatingReminder
+            }
+          />
+
+          <Separator className="bg-[#FFEDD5]" />
+
+          <CarnetDigitalMascota
+            carnet={carnetDigital}
+            isLoading={isLoadingCarnet}
+          />
+
+          <Separator className="bg-[#FFEDD5]" />
+
+          <EvolucionMascota
+            items={evolucion}
+            isLoading={isLoadingEvolucion}
+            isUpdating={
+              isCreatingEvolution ||
+              isUpdatingEvolution ||
+              isDeletingEvolution
+            }
+            onCreate={(payload) =>
+              crearEvolucion({
+                idMascota: selectedMascotaId,
+                payload,
+              }).unwrap()
+            }
+            onUpdate={(id, payload) =>
+              actualizarEvolucion({
+                idRegistro: id,
+                payload,
+              }).unwrap()
+            }
+            onDelete={(id) => eliminarEvolucion(id).unwrap()}
+          />
+
+          <Separator className="bg-[#FFEDD5]" />
+
+          <ProductosRecomendadosMascota
+            items={recomendacionesData?.recomendaciones || []}
+            isLoading={isLoadingRecomendaciones}
           />
 
           <Separator className="bg-[#FFEDD5]" />

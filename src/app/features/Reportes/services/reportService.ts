@@ -2,7 +2,7 @@ const API_URL =
   import.meta.env.VITE_API_URL ||
   'https://pethome-backend-ujju.onrender.com/api';
 
-const N8N_WEBHOOK_URL = import.meta.env.VITE_N8N_WEBHOOK_URL || 'https://petcore.app.n8n.cloud/webhook/chat';
+const N8N_WEBHOOK_URL = import.meta.env.VITE_N8N_WEBHOOK_URL || 'https://petsi2.app.n8n.cloud/webhook/chat';
 
 export type ReportHistoryParams = {
   url?: string;
